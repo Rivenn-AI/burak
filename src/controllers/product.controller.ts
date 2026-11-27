@@ -9,29 +9,22 @@ import { Types } from "mongoose";
 const productService = new ProductService();
 
 const productController: T = {};
-/** SPA: Mahsulotlar ro'yxatini filtrlash va pagination bilan olish **/
 productController.getProducts = async (req: Request, res: Response) => {
   try {
     console.log("getProducts");
-    // Query orqali kelgan parametrlarni destructuring qilib ajratib olyapmiz
     const { page, limit, order, productCollection, search } = req.query;
 
-    // Olingan propertylarni kerakli data type'ga o‘tkazib inquiry obyektini quryapmiz
     const inquiry: ProductInquiry = {
       order: String(order),
       page: Number(page),
       limit: Number(limit),
     };
-    // Agar kategoriya tanlangan bo'lsa, qidiruv shartiga qo'shamiz
     if (productCollection)
       inquiry.productCollection = productCollection as ProductCollection;
-    // Agar qidiruv matni kiritilgan bo'lsa, uni ham inquiry'ga biriktiramiz
     if (search) inquiry.search = String(search);
 
-    // Servis orqali bazadan filtrlangan mahsulotlarni olib kelyapmiz
     const result = await productService.getProducts(inquiry);
 
-    // Natijani React (SPA) frontendga JSON formatida qaytaramiz
     res.status(HttpCode.OK).json(result);
   } catch (err) {
     console.log("Error, getProducts", err);
@@ -120,9 +113,7 @@ productController.createNewProduct = async (
 productController.updateChosenProduct = async (req: Request, res: Response) => {
   try {
     console.log("updateChosenProduct");
-    // URL orqali kelgan mahsulotning ID sini olamiz
     const id = req.params.id;
-    // Servis orqali mahsulot statusi yoki ma'lumotlarini yangilaymiz
     const result = await productService.updateChosenProduct(id, req.body);
 
     // Yangilangan natijani JSON qilib qaytaramiz

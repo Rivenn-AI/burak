@@ -9,6 +9,8 @@
     "build": "tsc ",
     "start:prod": "node dist/server.js",
     "train": "nodemon --exec ts-node src/train.ts",
+    "seed": "ts-node src/seedProducts.ts",
+    "seed:images": "ts-node src/downloadAndSeed.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "MIT",

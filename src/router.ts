@@ -1,60 +1,61 @@
 import express from "express";
 const router = express.Router();
 import memberController from "./controllers/member.controller";
-import productController from "./controllers/product.controller";
 import uploader from "./libs/utils/uploader";
+import productController from "./controllers/product.controller";
 import orderController from "./controllers/order.controller";
 
+/** Member */
 router.get("/member/restaurant", memberController.getRestaurant);
 router.post("/member/login", memberController.login);
-
-router.post(
-  "/member/signup",
-  uploader("members").single("memberImage"),
-  memberController.signup,
-);
+router.post("/member/signup", memberController.signup);
 
 router.post(
   "/member/logout",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   memberController.logout,
 );
 router.get(
   "/member/detail",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   memberController.getMemberDetail,
 );
+
 router.post(
   "/member/update",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   uploader("members").single("memberImage"),
   memberController.updateMember,
 );
 
-router.get("/member/get-users", memberController.getTopUsers);
-/**Product */
-router.get("/product/all", productController.getProducts);
+router.get("/member/top-users", memberController.getTopUsers);
 
+/** Product */
+
+router.get("/product/all", productController.getProducts);
 router.get(
   "/product/:id",
   memberController.retrieveAuth,
   productController.getProduct,
 );
-/**Orders */
 
+/** Order */
 router.post(
   "/order/create",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   orderController.createOrder,
 );
+
 router.get(
   "/order/all",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   orderController.getMyOrders,
 );
+
 router.post(
   "/order/update",
-  memberController.verfyAuth,
+  memberController.verifyAuth,
   orderController.updateOrder,
 );
+
 export default router;
